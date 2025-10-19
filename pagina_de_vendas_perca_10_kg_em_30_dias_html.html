@@ -1,0 +1,294 @@
+<!--
+  Página de Vendas - "Perca 10kg em 30 Dias"
+  Arquivo único: HTML + CSS + JS (pronto para subir)
+  Instruções:
+  - Substitua o valor de data-payment-link no botão de compra pelo link real do checkout (Hotmart, Monetizze, PagSeguro, etc.)
+  - Substitua imagens/paths conforme necessário
+  - Hospede em Netlify, Vercel, 000webhost ou outro host estático
+-->
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Perca 10kg em 30 Dias — Ebook</title>
+  <meta name="description" content="Perca até 10kg em 30 dias sem passar fome. Ebook + bônus: plano alimentar e rotina de exercícios.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --red:#d0021b;
+      --dark:#0b0b0b;
+      --muted:#6b6b6b;
+      --bg:#111;
+      --card:#141414;
+      --glass: rgba(255,255,255,0.03);
+      --radius:16px;
+      --max-width:1100px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#0a0a0a 0%, #0f0f0f 100%);color:#fff}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--max-width);margin:0 auto;padding:28px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .logo{display:flex;gap:12px;align-items:center}
+    .logo .mark{width:48px;height:48px;border-radius:10px;background:var(--red);display:flex;align-items:center;justify-content:center;font-weight:800}
+    nav{display:flex;gap:16px;align-items:center}
+    nav a{color:#fff;opacity:0.9;font-weight:600}
+    .btn-cta{background:var(--red);padding:12px 18px;border-radius:10px;color:#fff;font-weight:700}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:28px 0}
+    .badge{background:rgba(208,2,27,0.08);color:var(--red);padding:6px 12px;border-radius:999px;font-weight:700;display:inline-block}
+    h1{font-size:34px;margin:18px 0 12px;line-height:1.05;color:#fff}
+    .lead{color:var(--muted);margin-bottom:18px}
+    .features{display:flex;flex-direction:column;gap:12px}
+    .feature{display:flex;gap:12px;align-items:flex-start}
+    .feature .dot{width:12px;height:12px;background:var(--red);border-radius:3px;margin-top:6px}
+
+    /* Card de compra */
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));padding:20px;border-radius:16px;border:1px solid rgba(255,255,255,0.04)}
+    .price{display:flex;align-items:baseline;gap:8px}
+    .price .amount{font-size:28px;font-weight:800;color:var(--red)}
+    .small{font-size:13px;color:var(--muted)}
+    .buy-btn{display:block;background:var(--red);color:#fff;padding:14px;border-radius:12px;text-align:center;font-weight:800;margin-top:14px}
+    .buy-btn:active{transform:translateY(1px)}
+    .guarantee{margin-top:12px;font-size:13px;color:var(--muted)}
+
+    /* Sections */
+    section{padding:22px 0;border-top:1px solid rgba(255,255,255,0.02)}
+    .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .box{background:var(--card);padding:18px;border-radius:12px}
+
+    /* Testimonials */
+    .testimonials{display:flex;flex-direction:column;gap:12px}
+    .testimonial{background:var(--glass);padding:12px;border-radius:10px}
+    .author{font-weight:700;color:#fff}
+    .muted{color:var(--muted)}
+
+    /* Footer */
+    footer{padding:28px 0;color:var(--muted);font-size:13px}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .container{padding:18px}
+      .price .amount{font-size:24px}
+    }
+    @media (max-width:560px){
+      h1{font-size:26px}
+      .logo .mark{width:40px;height:40px}
+    }
+
+    /* Tiny helpers */
+    .center{text-align:center}
+    .mb{margin-bottom:12px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="mark">P10</div>
+        <div>
+          <div style="font-weight:800">Perca 10kg</div>
+          <div style="font-size:12px;color:var(--muted)">Ebook + Bônus</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#como-funciona">Como Funciona</a>
+        <a href="#bonus">Bônus</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a class="btn-cta" href="#purchase">Quero Emagrecer</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="badge">PROMOÇÃO LIMITADA</div>
+          <h1>💥 Perca até <span style="color:var(--red)">10kg</span> em 30 dias sem passar fome</h1>
+          <p class="lead">O método simples e 100% natural que já ajudou centenas de mulheres a recuperar a autoestima — sem remédios, sem dietas malucas e sem perder a qualidade de vida.</p>
+
+          <div class="features">
+            <div class="feature"><div class="dot"></div><div><strong>Plano prático</strong> com refeições fáceis de preparar — funciona na rotina corrida.</div></div>
+            <div class="feature"><div class="dot"></div><div><strong>Sem passar fome:</strong> calorias inteligentes que aceleram seu metabolismo.</div></div>
+            <div class="feature"><div class="dot"></div><div><strong>Resultados reais:</strong> metodologia testada com antes/depois reais.</div></div>
+          </div>
+
+          <div style="margin-top:18px">
+            <a class="buy-btn" href="#purchase">QUERO EMAGRECER AGORA — R$37,00</a>
+          </div>
+
+          <p style="margin-top:12px;color:var(--muted);font-size:13px">Pagamento 100% seguro. Acesso imediato ao download após confirmação do pagamento.</p>
+        </div>
+
+        <aside class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-size:13px;color:var(--muted)">Ebook + Bônus</div>
+              <div style="font-weight:800;font-size:18px;margin-top:6px">Perca 10kg em 30 Dias</div>
+            </div>
+            <div style="text-align:right">
+              <div class="small">Preço promocional</div>
+              <div class="price"><div class="amount">R$37,00</div><div class="small">à vista</div></div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;font-size:14px;color:var(--muted)">Conteúdo:</div>
+          <ul style="margin:8px 0 0 18px;color:#fff;line-height:1.6">
+            <li>Guia completo 30 dias (passo a passo)</li>
+            <li>Plano alimentar prático (PDF)</li>
+            <li>Rotina de exercícios em casa</li>
+            <li>Checklist de compras e receitas rápidas</li>
+          </ul>
+
+          <a id="purchase" class="buy-btn" href="#" data-payment-link="COLE_AQUI_SEU_LINK_DE_CHECKOUT">COMPRAR AGORA — R$37,00</a>
+
+          <div class="guarantee">7 dias de garantia total — devolução 100% se não estiver satisfeito.</div>
+        </aside>
+      </section>
+
+      <section id="como-funciona">
+        <div class="container">
+          <div class="cols">
+            <div>
+              <h2>Como funciona o método</h2>
+              <p class="muted">Três fases simples que se encaixam na sua rotina e aceleram a queima de gordura sem sofrimento:</p>
+              <div class="box" style="margin-top:12px">
+                <h3>Fase 1 — Preparação metabólica</h3>
+                <p class="muted">Ajustes alimentares que preparam seu corpo para queimar gordura diariamente, com refeições saciantes.</p>
+                <h3 style="margin-top:10px">Fase 2 — Aceleração</h3>
+                <p class="muted">Estratégias de alimentação e micro-treinos que rompem platôs e aumentam a queima calórica.</p>
+                <h3 style="margin-top:10px">Fase 3 — Manutenção</h3>
+                <p class="muted">Plano para manter os resultados e evitar o efeito sanfona — sem sacrifícios extremos.</p>
+              </div>
+            </div>
+
+            <div>
+              <h2>Esse método é para você se:</h2>
+              <ul style="margin:8px 0 0 18px;color:#fff;line-height:1.8">
+                <li>Já tentou várias dietas sem resultado</li>
+                <li>Quer emagrecer sem remédios</li>
+                <li>Tem pouco tempo e precisa de soluções práticas</li>
+                <li>Quer resultados rápidos e sustentáveis</li>
+              </ul>
+
+              <div style="margin-top:14px" class="box">
+                <h3>Bônus inclusos</h3>
+                <ul style="margin:8px 0 0 18px;line-height:1.6;color:#fff">
+                  <li>Plano Alimentar (PDF) — refeições fáceis</li>
+                  <li>Rotina de Exercícios para casa (vídeo + PDF)</li>
+                  <li>Checklist de compras e receitas rápidas</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="depoimentos">
+        <div class="container">
+          <h2 class="mb">Depoimentos</h2>
+          <div class="testimonials">
+            <div class="testimonial">
+              <div class="author">Carla M. — 34 anos</div>
+              <div class="muted">"Em 20 dias perdi 7kg e recuperei minha confiança. Simples e prático!"</div>
+            </div>
+            <div class="testimonial">
+              <div class="author">Juliana R. — 28 anos</div>
+              <div class="muted">"Achei que era só mais uma dieta, mas o método funciona mesmo. Recomendo!"</div>
+            </div>
+            <div class="testimonial">
+              <div class="author">Mariana F. — 41 anos</div>
+              <div class="muted">"As receitas são fáceis e a rotina cabe no meu dia a dia corrido."</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <div class="container">
+          <h2 class="mb">Perguntas frequentes</h2>
+          <div class="cols">
+            <div>
+              <div class="box">
+                <strong>É seguro perder 10kg em 30 dias?</strong>
+                <p class="muted">O método prioriza queima de gordura com segurança. Resultados variam; o ebook traz orientações para acompanhar seu progresso com saúde.</p>
+              </div>
+              <div class="box" style="margin-top:12px">
+                <strong>Preciso de academia?</strong>
+                <p class="muted">Não. A rotina de exercícios inclusa é focada em queima de gordura em casa, sem equipamentos.</p>
+              </div>
+            </div>
+            <div>
+              <div class="box">
+                <strong>Recebo tudo por e-mail?</strong>
+                <p class="muted">Sim — após a confirmação do pagamento você recebe imediatamente o link de download.</p>
+              </div>
+              <div class="box" style="margin-top:12px">
+                <strong>Existe garantia?</strong>
+                <p class="muted">Sim — 7 dias de garantia. Se não ficar satisfeito, devolvemos 100%.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="final-cta" style="padding-top:26px;">
+        <div class="container center">
+          <h2>Pronta para começar?</h2>
+          <p class="muted">Transforme seu corpo e recupere sua autoestima — comece hoje mesmo.</p>
+          <a class="buy-btn" href="#" data-payment-link="COLE_AQUI_SEU_LINK_DE_CHECKOUT">EU QUERO — R$37,00</a>
+          <p style="margin-top:10px;color:var(--muted)">Pagamento seguro. Acesso imediato.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="container">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div>
+            © <strong>Perca 10kg</strong> — Todos os direitos reservados.
+            <div style="margin-top:6px;color:var(--muted)">Termos e Política de Privacidade</div>
+          </div>
+          <div class="muted">Suporte: contato@seudominio.com</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',function(e){
+        const href=this.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          const el=document.querySelector(href);
+          if(el){ el.scrollIntoView({behavior:'smooth',block:'start'}); }
+        }
+      });
+    });
+
+    // Handle buy buttons - open payment link in new tab
+    document.querySelectorAll('[data-payment-link]').forEach(btn=>{
+      btn.addEventListener('click',function(e){
+        e.preventDefault();
+        const link=this.getAttribute('data-payment-link');
+        if(!link || link.includes('COLE_AQUI')){
+          alert('Substitua o atributo data-payment-link no botão pelo seu link de checkout.');
+          return;
+        }
+        window.open(link,'_blank');
+      });
+    });
+  </script>
+</body>
+</html>
